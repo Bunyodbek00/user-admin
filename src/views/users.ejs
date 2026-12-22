@@ -1,0 +1,86 @@
+<%- include('partials/head', { title: 'Users' }) %>
+<nav class="navbar navbar-expand bg-body-tertiary border-bottom">
+  <div class="container-fluid">
+    <span class="navbar-brand brand-small"><i class="bi bi-people-fill me-2"></i>User Admin</span>
+    <div class="d-flex align-items-center gap-3 ms-auto">
+      <span class="text-secondary small d-none d-sm-inline">
+        Signed in as <strong><%= currentUser.name %></strong> (<%= currentUser.email %>)
+      </span>
+      <form method="post" action="/logout" class="m-0">
+        <button type="submit" class="btn btn-outline-secondary btn-sm" data-bs-toggle="tooltip" title="Sign out">
+          <i class="bi bi-box-arrow-right"></i><span class="d-none d-md-inline ms-1">Sign out</span>
+        </button>
+      </form>
+    </div>
+  </div>
+</nav>
+
+<main class="container-lg py-4">
+  <h1 class="h4 mb-3">Users</h1>
+
+  <%- include('partials/messages') %>
+
+  <form method="post" id="toolbarForm" class="btn-toolbar gap-2 mb-2" role="toolbar" aria-label="User actions">
+    <button type="submit" formaction="/users/block" class="btn btn-outline-primary btn-sm needs-selection"
+            data-bs-toggle="tooltip" title="Block selected users">
+      <i class="bi bi-lock-fill me-1"></i>Block
+    </button>
+    <button type="submit" formaction="/users/unblock" class="btn btn-outline-primary btn-sm needs-selection"
+            data-bs-toggle="tooltip" title="Unblock selected users" aria-label="Unblock">
+      <i class="bi bi-unlock-fill"></i>
+    </button>
+    <button type="submit" formaction="/users/delete" class="btn btn-outline-danger btn-sm needs-selection"
+            data-bs-toggle="tooltip" title="Delete selected users" aria-label="Delete">
+      <i class="bi bi-trash-fill"></i>
+    </button>
+    <button type="submit" formaction="/users/delete-unverified" class="btn btn-outline-danger btn-sm"
+            data-bs-toggle="tooltip" title="Delete all unverified users" aria-label="Delete unverified">
+      <i class="bi bi-person-x-fill"></i>
+    </button>
+    <span class="ms-auto align-self-center small text-secondary" id="selectionInfo">No users selected</span>
+  </form>
+
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead>
+        <tr>
+          <th scope="col" class="col-check">
+            <input class="form-check-input" type="checkbox" id="selectAll" aria-label="Select all users"
+                   data-bs-toggle="tooltip" data-bs-placement="right" title="Select or deselect all">
+          </th>
+          <th scope="col">Name</th>
+          <th scope="col" class="text-nowrap">E-mail</th>
+          <th scope="col">Status</th>
+          <th scope="col" class="text-nowrap">Last login <i class="bi bi-arrow-down small text-secondary" data-bs-toggle="tooltip" title="Sorted by last login, newest first"></i></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% rows.forEach(u => { %>
+          <tr class="<%= u.status === 'blocked' ? 'user-blocked' : '' %>">
+            <td class="col-check">
+              <input class="form-check-input row-check" type="checkbox" name="ids" value="<%= u.id %>"
+                     form="toolbarForm" aria-label="Select <%= u.name %>">
+            </td>
+            <td>
+              <div class="user-name text-nowrap"><%= u.name %><% if (u.isCurrent) { %> <span class="badge text-bg-light border ms-1">you</span><% } %></div>
+              <div class="small text-secondary text-nowrap" data-bs-toggle="tooltip" title="Registered <%= u.registeredExact %>">
+                Registered <%= u.registeredExact.slice(0, 10) %>
+              </div>
+            </td>
+            <td class="text-nowrap"><%= u.email %></td>
+            <td><%= u.status.charAt(0).toUpperCase() + u.status.slice(1) %></td>
+            <td class="text-nowrap"><span data-bs-toggle="tooltip" title="<%= u.lastLoginExact %>"><%= u.lastLoginRelative %></span></td>
+          </tr>
+        <% }) %>
+        <% if (!rows.length) { %>
+          <tr><td colspan="5" class="text-center text-secondary py-4">No users.</td></tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+</main>
+
+<script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="/js/users.js"></script>
+</body>
+</html>

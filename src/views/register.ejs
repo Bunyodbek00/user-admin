@@ -1,0 +1,33 @@
+<%- include('partials/auth-layout-start', { title: 'Sign up' }) %>
+<p class="text-secondary mb-1">Create an account</p>
+<h1 class="h4 mb-4">Sign up for User Admin</h1>
+
+<%- include('partials/messages') %>
+
+<form method="post" action="/register">
+  <div class="form-floating mb-3">
+    <input type="text" class="form-control" id="name" name="name" placeholder="Your name"
+           value="<%= values.name || '' %>" maxlength="100" required autofocus>
+    <label for="name">Name</label>
+  </div>
+  <div class="form-floating mb-3">
+    <input type="email" class="form-control" id="email" name="email" placeholder="name@example.com"
+           value="<%= values.email || '' %>" maxlength="255" required>
+    <label for="email">E-mail</label>
+  </div>
+  <div class="input-group mb-1">
+    <div class="form-floating">
+      <input type="password" class="form-control" id="password" name="password" placeholder="Password" required>
+      <label for="password">Password</label>
+    </div>
+    <button class="btn btn-outline-secondary toggle-password" type="button" data-target="password"
+            data-bs-toggle="tooltip" title="Show or hide the password">
+      <i class="bi bi-eye"></i>
+    </button>
+  </div>
+  <div class="form-text mb-3">Any non-empty password is accepted.</div>
+  <button type="submit" class="btn btn-primary w-100">Sign up</button>
+</form>
+
+<p class="mt-4 mb-0 small">Already have an account? <a href="/login">Sign in</a></p>
+<%- include('partials/auth-layout-end') %>
